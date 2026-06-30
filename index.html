@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       Spotify-Inspired Music Landing Page
+       Author: Lovable Studio
+       Description: Premium dark, glassmorphism music landing page
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sonix — Premium music streaming. Discover playlists, artists, podcasts and AI-curated sound, in glorious lossless audio." />
+  <meta name="keywords" content="music, streaming, spotify, playlists, podcasts, premium audio" />
+  <meta name="author" content="Sonix" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sonix — Music for everyone" />
+  <meta property="og:description" content="Premium music streaming with glassy, modern UI." />
+  <meta property="og:type" content="website" />
+
+  <title>Sonix — Music streaming, reimagined</title>
+
+  <!-- Preconnect Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- ============== LOADING SCREEN ============== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-logo">
+      <span class="eq"><i></i><i></i><i></i><i></i></span>
+      <p>Sonix</p>
+    </div>
+  </div>
+
+  <!-- ============== SCROLL PROGRESS ============== -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ============== CUSTOM CURSOR ============== -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ============== PARTICLES ============== -->
+  <canvas id="particles" class="particles" aria-hidden="true"></canvas>
+
+  <!-- ============== NAVBAR ============== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="Sonix home">
+        <span class="logo-mark">
+          <i class="fa-brands fa-spotify"></i>
+        </span>
+        <span class="logo-text">Sonix</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#playlists" class="nav-link">Playlists</a>
+        <a href="#artists" class="nav-link">Artists</a>
+        <a href="#pricing" class="nav-link">Premium</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="#pricing" class="btn btn-primary ripple">Get Premium</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============== HERO ============== -->
+    <section class="hero" id="home">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill reveal" data-reveal="fade-up">
+            <span class="pill-dot"></span> New · Lossless audio is here
+          </span>
+          <h1 class="hero-title reveal" data-reveal="blur">
+            Music for <span class="gradient-text" id="typed">everyone</span><span class="caret">|</span>
+          </h1>
+          <p class="hero-sub reveal" data-reveal="fade-up">
+            100M+ songs. Zero ads. AI-curated mixes that learn your taste in real time.
+            Stream in studio-grade lossless on every device you own.
+          </p>
+          <div class="hero-cta reveal" data-reveal="fade-up">
+            <a href="#pricing" class="btn btn-primary btn-lg ripple">
+              <i class="fa-solid fa-bolt"></i> Start free trial
+            </a>
+            <button class="btn btn-ghost btn-lg" id="playDemo">
+              <i class="fa-solid fa-play"></i> Play demo
+            </button>
+          </div>
+
+          <div class="hero-stats reveal" data-reveal="fade-up">
+            <div><strong data-count="615">0</strong><span>Million users</span></div>
+            <div><strong data-count="100">0</strong><span>Million tracks</span></div>
+            <div><strong data-count="180">0</strong><span>Countries</span></div>
+          </div>
+        </div>
+
+        <!-- Player illustration -->
+        <div class="hero-visual" data-tilt>
+          <div class="glass player-card reveal" data-reveal="zoom">
+            <div class="player-art">
+              <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80" alt="Album cover" loading="lazy" />
+              <div class="eq big"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="player-meta">
+              <p class="track-title" id="trackTitle">Aaj Phir</p>
+              <p class="track-artist" id="trackArtist">Hate Story 2</p>
+              <input type="range" id="seek" class="seek" min="0" max="100" value="0" aria-label="Seek" />
+              <div class="player-controls">
+                <button class="icon-btn sm" aria-label="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="icon-btn sm" id="prevTrack" aria-label="Previous"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-btn" id="playBtn" aria-label="Play">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="icon-btn sm" id="nextTrack" aria-label="Next"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="icon-btn sm" aria-label="Repeat"><i class="fa-solid fa-repeat"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass float-card f1">
+            <i class="fa-solid fa-headphones"></i>
+            <div><strong>Lossless</strong><span>24-bit / 192kHz</span></div>
+          </div>
+          <div class="glass float-card f2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <div><strong>AI Mix</strong><span>Personalized daily</span></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#playlists" class="scroll-indicator" aria-label="Scroll">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============== PLAYLISTS ============== -->
+    <section class="section" id="playlists">
+      <div class="container">
+        <header class="section-head reveal" data-reveal="fade-up">
+          <span class="eyebrow">Trending now</span>
+          <h2>Popular playlists</h2>
+          <p>Hand-curated by editors and tuned by AI to your mood.</p>
+        </header>
+
+        <div class="grid grid-cards" id="playlistGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============== ARTISTS ============== -->
+    <section class="section alt" id="artists">
+      <div class="container">
+        <header class="section-head reveal" data-reveal="fade-up">
+          <span class="eyebrow">Featured</span>
+          <h2>Artists you'll love</h2>
+          <p>From rising stars to global icons — all verified.</p>
+        </header>
+        <div class="grid grid-artists" id="artistGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============== PRICING ============== -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <header class="section-head reveal" data-reveal="fade-up">
+          <span class="eyebrow">Premium</span>
+          <h2>Pick your plan</h2>
+          <p>Cancel anytime. No hidden fees.</p>
+        </header>
+
+        <div class="grid grid-pricing">
+          <article class="glass plan reveal" data-reveal="fade-up">
+            <h3>Free</h3><p class="price">$0<span>/mo</span></p>
+            <ul><li><i class="fa-solid fa-check"></i> Shuffle play</li><li><i class="fa-solid fa-check"></i> Ads supported</li><li><i class="fa-solid fa-check"></i> Basic audio</li><li class="muted"><i class="fa-solid fa-xmark"></i> Offline</li></ul>
+            <button class="btn btn-ghost">Get started</button>
+          </article>
+          <article class="glass plan featured reveal" data-reveal="fade-up">
+            <span class="badge">Most popular</span>
+            <h3>Individual</h3><p class="price">$9.99<span>/mo</span></p>
+            <ul><li><i class="fa-solid fa-check"></i> Ad-free music</li><li><i class="fa-solid fa-check"></i> Offline listening</li><li><i class="fa-solid fa-check"></i> Lossless audio</li><li><i class="fa-solid fa-check"></i> AI recommendations</li></ul>
+            <button class="btn btn-primary ripple">Choose plan</button>
+          </article>
+          <article class="glass plan reveal" data-reveal="fade-up">
+            <h3>Duo</h3><p class="price">$13.99<span>/mo</span></p>
+            <ul><li><i class="fa-solid fa-check"></i> 2 Premium accounts</li><li><i class="fa-solid fa-check"></i> Duo Mix playlist</li><li><i class="fa-solid fa-check"></i> Offline + Lossless</li><li><i class="fa-solid fa-check"></i> Shared library</li></ul>
+            <button class="btn btn-ghost">Choose Duo</button>
+          </article>
+          <article class="glass plan reveal" data-reveal="fade-up">
+            <h3>Family</h3><p class="price">$16.99<span>/mo</span></p>
+            <ul><li><i class="fa-solid fa-check"></i> 6 Premium accounts</li><li><i class="fa-solid fa-check"></i> Kids-safe mode</li><li><i class="fa-solid fa-check"></i> Family Mix</li><li><i class="fa-solid fa-check"></i> Parental controls</li></ul>
+            <button class="btn btn-ghost">Choose Family</button>
+          </article>
+          <article class="glass plan reveal" data-reveal="fade-up">
+            <h3>Student</h3><p class="price">$5.99<span>/mo</span></p>
+            <ul><li><i class="fa-solid fa-check"></i> Premium discount</li><li><i class="fa-solid fa-check"></i> Hulu + SHOWTIME</li><li><i class="fa-solid fa-check"></i> Offline + Lossless</li><li><i class="fa-solid fa-check"></i> Verified annually</li></ul>
+            <button class="btn btn-ghost">Choose Student</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== FEATURES ============== -->
+    <section class="section alt" id="features">
+      <div class="container">
+        <header class="section-head reveal" data-reveal="fade-up">
+          <span class="eyebrow">Why Sonix</span>
+          <h2>Built for the way you listen</h2>
+        </header>
+        <div class="grid grid-features" id="featureGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============== TESTIMONIALS ============== -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <header class="section-head reveal" data-reveal="fade-up">
+          <span class="eyebrow">Loved worldwide</span>
+          <h2>What our listeners say</h2>
+        </header>
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack"></div>
+          <div class="carousel-controls">
+            <button class="icon-btn" id="prevSlide" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="dots" id="dots"></div>
+            <button class="icon-btn" id="nextSlide" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== FAQ ============== -->
+    <section class="section alt" id="faq">
+      <div class="container narrow">
+        <header class="section-head reveal" data-reveal="fade-up">
+          <span class="eyebrow">FAQ</span>
+          <h2>Questions, answered</h2>
+        </header>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ============== NEWSLETTER ============== -->
+    <section class="section">
+      <div class="container">
+        <div class="glass newsletter reveal" data-reveal="zoom">
+          <div>
+            <h2>Get the weekly mix</h2>
+            <p>New releases, hidden gems and editor picks — every Friday.</p>
+          </div>
+          <form id="newsletterForm" class="newsletter-form" novalidate>
+            <input type="email" id="emailInput" placeholder="you@email.com" aria-label="Email address" required />
+            <button class="btn btn-primary ripple" type="submit">Subscribe</button>
+            <p class="form-msg" id="formMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="logo">
+          <span class="logo-mark"><i class="fa-brands fa-spotify"></i></span>
+          <span class="logo-text">Sonix</span>
+        </a>
+        <p class="muted">Music streaming, reimagined for 2026.</p>
+        <div class="socials">
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About</a><a href="#">Jobs</a><a href="#">For the Record</a>
+      </div>
+      <div>
+        <h4>Communities</h4>
+        <a href="#">For Artists</a><a href="#">Developers</a><a href="#">Advertising</a>
+      </div>
+      <div>
+        <h4>Useful links</h4>
+        <a href="#">Support</a><a href="#">Free Mobile App</a><a href="#">Gift Cards</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Sonix. All rights reserved.</p>
+      <p>Made with <i class="fa-solid fa-heart"></i> for music lovers.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Audio element -->
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
